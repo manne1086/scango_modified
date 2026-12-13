@@ -14,6 +14,10 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  // Only scan this app's entry; otherwise Vite also picks up scango-guard/index.html
+  optimizeDeps: {
+    entries: ['index.html'],
+  },
   server: {
     port: 5173,
     host: true,

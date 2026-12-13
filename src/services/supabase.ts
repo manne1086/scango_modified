@@ -1,18 +1,23 @@
-
 import { createClient } from '@supabase/supabase-js';
 
-// -----------------------------------------------------------
-// 🔴 ACTION REQUIRED: PASTE YOUR SUPABASE KEYS HERE
-// -----------------------------------------------------------
+// Supabase connection settings come from .env (see .env.example):
+//   VITE_SUPABASE_URL=https://<project>.supabase.co
+//   VITE_SUPABASE_ANON_KEY=<anon / publishable key>
+// Restart the Vite dev server after changing .env.
+const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL ?? '';
+const SUPABASE_ANON_KEY: string = import.meta.env.VITE_SUPABASE_ANON_KEY ?? '';
 
-const SUPABASE_URL = 'https://rrklrkbbvrmsztzgewhq.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJya2xya2JidnJtc3p0emdld2hxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc4NjQ2NzUsImV4cCI6MjA4MzQ0MDY3NX0.YpfNHSrUeMfkc_bVJZVpWUoT8KQxLsbXLPp6GMyGLW4';
+const configured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
-// -----------------------------------------------------------
+if (!configured) {
+  console.warn('Supabase is not configured (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY missing in .env). Using offline data where available.');
+}
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// createClient throws on an empty URL, so use a placeholder when unconfigured.
+// Callers should check isSupabaseConfigured() before querying.
+export const supabase = createClient(
+  configured ? SUPABASE_URL : 'http://localhost:54321',
+  configured ? SUPABASE_ANON_KEY : 'not-configured'
+);
 
-// Helper to check if connection is configured
-export const isSupabaseConfigured = () => {
-    return SUPABASE_URL.includes('YOUR_PROJECT_ID') === false;
-};
+export const isSupabaseConfigured = () => configured;
