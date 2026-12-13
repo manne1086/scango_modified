@@ -1,7 +1,7 @@
 
 import { Employee, CashierResult, GuardResult } from '../types';
 import { dbEngine } from '../data/sqlDb';
-import { supabase } from './supabase';
+import { supabase, isSupabaseConfigured } from './supabase';
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || (process.env as any).VITE_BACKEND_URL || 'https://localhost:5000';
 
@@ -57,8 +57,8 @@ export const cashierApi = {
       // Sync Local DB
       dbEngine.updateReceiptStatus(receiptNumber || orderHash, 'PAID');
 
-      // Sync Supabase
-      try {
+      // Sync Supabase (skipped when not configured)
+      if (isSupabaseConfigured()) try {
         await supabase
           .from('receipts')
           .update({ payment_status: 'PAID' })
@@ -114,8 +114,8 @@ export const guardApi = {
       // Sync Local DB
       dbEngine.updateReceiptStatus(receiptNumber || orderHash, 'VERIFIED');
 
-      // Sync Supabase
-      try {
+      // Sync Supabase (skipped when not configured)
+      if (isSupabaseConfigured()) try {
         await supabase
           .from('receipts')
           .update({ payment_status: 'VERIFIED' })
