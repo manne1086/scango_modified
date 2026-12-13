@@ -88,6 +88,8 @@ graph TD
 
 ## 🚦 Getting Started
 
+> 📘 For the full step-by-step guide (cloning, `.env` files, running on a laptop and opening on a phone, demo walkthrough), see **[SETUP.md](./SETUP.md)**.
+
 ### Prerequisites
 - Node.js (Latest LTS)
 - npm or yarn
