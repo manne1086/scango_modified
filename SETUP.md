@@ -179,13 +179,9 @@ Allow camera access when the browser asks.
 
    | Product | Barcode |
    |---|---|
-   | Classmate Long Notebook | `8902519002983` |
-   | Cotton Buds | `8904117400314` |
-   | Fevicol MR | `8901725013745` |
-   | Nivea Body Lotion | `8904256023283` |
-   | Parachute Coconut Hair Oil | `8905110003205` |
-   | Stapples | `9556781001107` |
-   | Volini Pain Relief Spray | `8901296038567` |
+   | Colgate Toothpaste | `8901030970351` |
+   | Garnier Men's Face Wash | `8901526564064` |
+   | Vaseline Body Lotion | `8901030997259` |
 
 3. **Cart → Checkout:** pay with **UPI/Card** (marked paid immediately) or **Cash** (stays *pending* until a cashier confirms it).
 4. A **QR code** is shown for the order (also available later under *History*).
